@@ -1,0 +1,31 @@
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+from backend.agents.failure_investigator import investigate_build
+
+router = APIRouter()
+
+
+class InvestigationRequest(BaseModel):
+    build_id: int = Field(gt=0)
+
+
+@router.post("/investigations")
+async def create_investigation(request: InvestigationRequest):
+
+    try:
+        report = await investigate_build(request.build_id)
+
+        return {
+            "build_id": request.build_id,
+            "status": "completed",
+            "investigation_report": report
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Investigation failed: {str(error)}"
+        )
+

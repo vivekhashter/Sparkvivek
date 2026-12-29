@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.018" timestamp="2026-12-10T17:08:29.638412+05:30" hostname="PWL6XGYJM4G0.local"><testcase classname="tests.test_checkout" name="test_checkout_success" time="0.000" /><testcase classname="tests.test_checkout" name="test_checkout_api_error" time="0.000"><failure message="assert 500 == 200">def test_checkout_api_error():
+        """Simulate a checkout API server error."""
+        response = {
+            "status_code": 500,
+            "message": "Internal Server Error"
+        }
+    
+&gt;       assert response["status_code"] == 200
+E       assert 500 == 200
+
+tests/test_checkout.py:19: AssertionError</failure></testcase></testsuite></testsuites>
